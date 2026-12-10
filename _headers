@@ -1,0 +1,9 @@
+# Netlify / Cloudflare Pages: let browsers keep media for a long time, but always check the page and settings for updates
+/assets/*
+  Cache-Control: public, max-age=2592000
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
