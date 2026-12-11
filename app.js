@@ -136,8 +136,23 @@
   if (show('about')) nav += '<a href="#about">About</a>';
   if (show('contact')) nav += '<a class="hire" href="#contact">Hire me</a>';
   var hd = document.getElementById('site-header'); hd.classList.add('glass'); hd.innerHTML =
-    '<a class="brand" href="#top">' + (S.logo ? '<img src="' + esc(S.logo) + '" alt="" width="48" height="48">' : '') + esc(S.brand) + '</a>' +
-    '<nav class="nav" aria-label="Main">' + nav + '</nav>';
+    '<a class="brand" href="#top">' + (S.logo ? '<img src="' + esc(S.logo) + '" alt="" width="44" height="44">' : '') + '<span>' + esc(S.brand) + '</span></a>' +
+    '<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>' +
+    '<nav class="nav" id="site-nav" aria-label="Main">' + nav + '</nav>';
+  // phone menu: open / close, close on link, outside tap, Escape or when the screen gets wider
+  (function () {
+    var btn = hd.querySelector('.menu-btn'), navEl = hd.querySelector('.nav');
+    function set(open) {
+      hd.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!hd.classList.contains('open')); });
+    navEl.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', function (e) { if (!hd.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hd.classList.contains('open')) { set(false); btn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 700) set(false); });
+  })();
 
   /* ---------- sections ---------- */
   var h = '';
