@@ -9,8 +9,8 @@ window.SITE = {
   /* ---------- Look & feel ---------- */
   theme: {
     mode: "dark",                 // "dark" or "light"
-    accent: "#FF6B3D",            // main highlight colour (any hex colour)
-    headingFont: "Space Grotesk", // "Space Grotesk", "Syne", "Archivo" or "Playfair Display"
+    accent: "#E8B04B",            // main highlight colour (any hex colour)
+    headingFont: "Playfair Display", // "Playfair Display", "Space Grotesk", "Syne" or "Archivo"
     headingSize: "medium",        // "small", "medium" or "large"
     workColumns: "auto",          // "auto", 2 or 3 — projects per row on big screens
     scrollEffects: true,          // fade/slide-in animations while scrolling (true or false)
@@ -60,7 +60,7 @@ window.SITE = {
     { title: "ElevenLabs",         tag: "Brand event",  details: "Event highlight · 0:16",    video: "assets/videos/elevenlabs.mp4",             poster: "assets/posters/elevenlabs.webp" },
     { title: "RNTU Bhopal",        tag: "Campus film",  details: "Campus highlight · 0:18",   video: "assets/videos/rntu-bhopal.mp4",            poster: "assets/posters/rntu-bhopal.webp" },
     { title: "Hacktoberfest 2026", tag: "Tech event",   details: "RICR · Event recap · 0:22", video: "assets/videos/hacktoberfest-2026-ricr.mp4", poster: "assets/posters/hacktoberfest-2026-ricr.webp" },
-    { title: "DevFest Bhopal",     tag: "Conference",   details: "Event recap · 0:27",        video: "assets/videos/devfest-bhopal.mp4",         poster: "assets/posters/devfest-bhopal.webp" },
+    { title: "UpGrad School of Technology", tag: "Campus session", details: "TIT · Event recap · 0:18", video: "assets/videos/upgrad.mp4",                 poster: "assets/posters/upgrad.webp" },
     { title: "SAP Hackfest 2026",  tag: "Hackathon",    details: "Event recap · 0:18",        video: "assets/videos/sap-hackfest-2026.mp4",      poster: "assets/posters/sap-hackfest-2026.webp" },
     { title: "Hacktoberfest 2026", tag: "Tech event",   details: "CWS · Event recap · 0:26",  video: "assets/videos/hacktoberfest-2026-cws.mp4",  poster: "assets/posters/hacktoberfest-2026-cws.webp" }
   ],

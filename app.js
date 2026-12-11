@@ -99,14 +99,14 @@
   /* ---------- theme ---------- */
   var light = String(T.mode).toLowerCase() === 'light';
   if (light) root.setAttribute('data-theme', 'light');
-  var accent = T.accent || '#FF6B3D';
+  var accent = T.accent || '#E8B04B';
   root.style.setProperty('--accent', accent);
   root.style.setProperty('--accent-ink', light ? darken(accent, 0.42) : accent);
   var fonts = {
     'Space Grotesk': ["'Space Grotesk', system-ui, sans-serif", 'Space+Grotesk:wght@500;700'],
     'Syne': ["'Syne', system-ui, sans-serif", 'Syne:wght@600;700'],
     'Archivo': ["'Archivo', system-ui, sans-serif", 'Archivo:wght@500;700'],
-    'Playfair Display': ["'Playfair Display', Georgia, serif", 'Playfair+Display:wght@500;700']
+    'Playfair Display': ["'Playfair Display', Georgia, serif", 'Playfair+Display:ital,wght@0,500;0,600;0,700;1,500']
   };
   var hf = fonts[T.headingFont] || fonts['Space Grotesk'];
   root.style.setProperty('--head', hf[0]);
@@ -120,7 +120,7 @@
   var cols = String(T.workColumns || 'auto');
   root.style.setProperty('--cols', cols === '2' ? 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))' : cols === '3' ? 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' : 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))');
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = light ? '#F7F6F2' : '#0C0C0E';
+  if (meta) meta.content = light ? '#F6F1E7' : '#0E0D0B';
 
   /* ---------- SEO ---------- */
   if (S.seo) {
@@ -164,8 +164,8 @@
               '<div class="reel-progress" aria-hidden="true"><span></span></div>') +
       (r.label ? '<div class="reel-label"><span class="dot" aria-hidden="true"></span>' + esc(r.label) + '</div>' : '') +
       '</div><div class="timeline" aria-hidden="true" data-reveal style="--d:.2s">' +
-      '<span style="background:var(--accent);opacity:.9"></span><span style="background:#5B6CFF;opacity:.8"></span><span style="background:var(--accent);opacity:.55"></span>' +
-      '<span style="background:#3FBFA6;opacity:.8"></span><span style="background:#5B6CFF;opacity:.55"></span><span style="background:var(--accent);opacity:.75"></span>' +
+      '<span style="background:var(--accent);opacity:.9"></span><span style="background:#8A5CF6;opacity:.8"></span><span style="background:var(--accent);opacity:.55"></span>' +
+      '<span style="background:#C2703D;opacity:.85"></span><span style="background:#8A5CF6;opacity:.55"></span><span style="background:var(--accent);opacity:.75"></span>' +
       '</div></section>';
   }
 

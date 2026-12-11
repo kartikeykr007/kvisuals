@@ -1,19 +1,19 @@
 /* Colours, fonts and sizes come from config.js — no need to edit this file. */
 :root {
-  --bg: #0C0C0E; --fg: #F2F0EB; --fg2: #E4E2DC; --muted: #B8B6B0;
-  --line: #26262B; --line2: #3A3A41; --surface: #18181C;
-  --accent: #FF6B3D; --accent-ink: #FF6B3D;
+  --bg: #0E0D0B; --fg: #F4EFE6; --fg2: #E8E1D4; --muted: #BDB5A6;
+  --line: #2A2620; --line2: #3D372E; --surface: #1A1814;
+  --accent: #E8B04B; --accent-ink: #E8B04B;
   --head: 'Space Grotesk', system-ui, sans-serif;
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --h1: clamp(48px, 8vw, 112px); --h2: clamp(36px, 5vw, 48px);
   --cols: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  --glass: rgba(255,255,255,.055); --glass-strong: rgba(22,22,26,.55); --glass-line: rgba(255,255,255,.12); --glass-hi: rgba(255,255,255,.08);
-  --glow2: #5B6CFF;
+  --glass: rgba(255,255,255,.055); --glass-strong: rgba(26,23,19,.55); --glass-line: rgba(255,255,255,.12); --glass-hi: rgba(255,255,255,.08);
+  --glow2: #8A5CF6;
 }
 :root[data-theme="light"] {
-  --bg: #F7F6F2; --fg: #141414; --fg2: #2A2A2A; --muted: #5C5A55;
-  --line: #E2E0DA; --line2: #CFCCC4; --surface: #ECEAE4;
+  --bg: #F6F1E7; --fg: #17140F; --fg2: #2C271F; --muted: #625A4C;
+  --line: #E4DCCB; --line2: #D2C7B2; --surface: #EDE5D5;
   --glass: rgba(255,255,255,.55); --glass-strong: rgba(255,255,255,.62); --glass-line: rgba(255,255,255,.85); --glass-hi: rgba(255,255,255,.9);
 }
 * { box-sizing: border-box; }
@@ -142,7 +142,7 @@ img, video { display: block; max-width: 100%; }
 }
 
 /* ---------- Loading screen ---------- */
-#loader { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #0C0C0E; color: #F2F0EB; font-family: var(--body);
+#loader { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #0E0D0B; color: #F4EFE6; font-family: var(--body);
   transition: opacity .6s ease, visibility .6s ease; animation: ld-failsafe .5s 7s forwards; }
 #loader.js { animation: none; }  /* with JavaScript running, the Enter button closes it instead */
 #loader::before { content: ""; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; background: var(--accent); filter: blur(120px); opacity: .18; }
@@ -201,3 +201,10 @@ img, video { display: block; max-width: 100%; }
 @keyframes ld-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes ld-glow { 50% { box-shadow: 0 8px 44px color-mix(in srgb, var(--accent) 70%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .ld-enter { animation: none; } }
+
+/* Cinema Gold: serif headings breathe a little more; the gold phrase is set in italic */
+.hero h1 { letter-spacing: -.02em; line-height: 1.02; font-weight: 600; }
+.hero h1 .accent { font-style: italic; font-weight: 500; }
+.h2, .card h3, .svc h3 { letter-spacing: -.01em; }
+.brand { letter-spacing: 0; }
+.email { letter-spacing: -.015em; font-weight: 600; }
