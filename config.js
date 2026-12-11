@@ -30,7 +30,7 @@ window.SITE = {
   /* ---------- Your details ---------- */
   brand: "KVisuals",
   name: "Kartikey Kumar",
-  role: "Video editor",
+  role: "Videographer & editor",
   location: "India",
   availability: "Available for projects",
   logo: "assets/logo.png",
@@ -38,11 +38,11 @@ window.SITE = {
 
   /* Headline: the part inside "highlight" is shown in your accent colour */
   headline: {
-    before: "I cut stories that ",
+    before: "I shoot and cut stories that ",
     highlight: "hold attention",
     after: " to the last frame."
   },
-  intro: "Commercials, music videos, documentaries and social content — edited with rhythm, clean colour and sound that lands.",
+  intro: "Event films, brand shoots, campus stories and social content — filmed on location and edited with rhythm, clean colour and sound that lands.",
 
   /* ---------- Showreel (the big video at the top) ---------- */
   showreel: {
@@ -67,10 +67,10 @@ window.SITE = {
 
   /* ---------- What I do ---------- */
   services: [
-    { title: "Editing & story", text: "From raw footage to a tight final cut, with pacing built around your message." },
-    { title: "Colour grading",  text: "Consistent, cinematic looks that match your brand or the director’s vision." },
-    { title: "Motion & titles", text: "Animated text, lower thirds and simple graphics that keep the edit moving." },
-    { title: "Sound design",    text: "Music edits, clean dialogue and effects mixed for every platform." }
+    { title: "Shooting & cinematography", text: "On-location filming for events, brands and campuses, planned around the story you want to tell." },
+    { title: "Editing & story",           text: "From raw footage to a tight final cut, with pacing built around your message." },
+    { title: "Colour grading",            text: "Consistent, cinematic looks that match your brand or the event’s mood." },
+    { title: "Sound & motion",            text: "Music edits, clean audio, titles and simple graphics that keep the film moving." }
   ],
 
   /* ---------- About ---------- */
@@ -100,7 +100,7 @@ window.SITE = {
 
   /* Shown in Google results and link previews */
   seo: {
-    title: "KVisuals — Video editor | Kartikey Kumar",
-    description: "Portfolio of Kartikey Kumar (KVisuals), a video editor in India: event films, brand edits, colour grading and motion."
+    title: "KVisuals — Videographer & Video Editor | Kartikey Kumar",
+    description: "Portfolio of Kartikey Kumar (KVisuals), a videographer and video editor in India: event shoots, brand films, editing, colour grading and sound."
   }
 };
