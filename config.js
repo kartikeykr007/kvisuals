@@ -33,7 +33,7 @@ window.SITE = {
   role: "Videographer & editor",
   location: "India",
   availability: "Available for projects",
-  logo: "assets/logo.png",
+  logo: "assets/logo.webp",
   heroPhoto: "assets/hero-photo.webp",   // your cut-out photo on the right of the top section. Leave "" to hide it
 
   /* Headline: the part inside "highlight" is shown in your accent colour */

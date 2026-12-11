@@ -24,9 +24,9 @@ section[id] { scroll-margin-top: 56px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); -webkit-font-smoothing: antialiased; position: relative; }
 /* Soft colour glows behind the glass */
-body::before, body::after { content: ""; position: fixed; z-index: -1; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .22; pointer-events: none; }
-body::before { background: var(--accent); top: -22vmax; right: -18vmax; }
-body::after { background: var(--glow2); bottom: -26vmax; left: -20vmax; opacity: .16; }
+body::before, body::after { content: ""; position: fixed; z-index: -1; width: 90vmax; height: 90vmax; border-radius: 50%; opacity: .28; pointer-events: none; }
+body::before { background: radial-gradient(closest-side, var(--accent), transparent); top: -37vmax; right: -33vmax; }
+body::after { background: radial-gradient(closest-side, var(--glow2), transparent); bottom: -41vmax; left: -35vmax; opacity: .2; }
 :root[data-theme="light"] body::before { opacity: .28; }
 :root[data-theme="light"] body::after { opacity: .2; }
 /* Frosted glass surface */
@@ -232,3 +232,11 @@ img, video { display: block; max-width: 100%; }
 @media (max-width: 700px) { .fx [data-reveal="left"], .fx [data-reveal="right"] { transform: translateY(28px); } }
 :root[data-theme="light"] .header .nav { background: rgba(246,241,231,.96); }
 @media (min-width: 701px) { :root[data-theme="light"] .header .nav { background: none; } }
+
+/* ---------- performance ---------- */
+/* phones: keep the frosted look on the menu bar only; cards and tiles use a plain tint (blur on many panels makes scrolling stutter) */
+@media (max-width: 700px), (hover: none) {
+  .card.glass, .svc.glass, .about-text.glass, .contact-card.glass, .chips span, .btn.glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--surface) 82%, transparent); }
+}
+/* let the browser skip laying out sections that are far off screen */
+.services, .about, .contact { content-visibility: auto; contain-intrinsic-size: auto 900px; }

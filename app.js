@@ -110,10 +110,13 @@
   };
   var hf = fonts[T.headingFont] || fonts['Space Grotesk'];
   root.style.setProperty('--head', hf[0]);
+  // the default (Playfair Display) is already requested in index.html; only fetch another font if config asks for one
   var link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = 'https://fonts.googleapis.com/css2?family=' + hf[1] + '&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
-  document.head.appendChild(link);
+  if (hf === fonts['Playfair Display']) link = null; else link.rel = 'stylesheet';
+  if (link) {
+    link.href = 'https://fonts.googleapis.com/css2?family=' + hf[1] + '&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
+    document.head.appendChild(link);
+  }
   var size = String(T.headingSize || 'medium').toLowerCase();
   root.style.setProperty('--h1', { small: 'clamp(40px, 5vw, 72px)', large: 'clamp(52px, 7.4vw, 112px)' }[size] || 'clamp(44px, 6.2vw, 92px)');
   root.style.setProperty('--h2', { small: 'clamp(32px, 4.5vw, 40px)', large: 'clamp(40px, 6vw, 60px)' }[size] || 'clamp(36px, 5vw, 48px)');
@@ -174,7 +177,7 @@
     var r = S.showreel, emb = embedUrl(r.video);
     h += '<section id="reel" class="wrap reel"><div class="reel-frame" data-reveal="zoom">' +
       (emb ? '<div style="aspect-ratio:16/9"><iframe src="' + esc(emb.replace('autoplay=1', 'autoplay=0')) + '" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe></div>'
-           : '<video src="' + esc(r.video) + '" poster="' + esc(r.poster) + '" loop playsinline preload="auto" aria-label="Showreel"></video>' +
+           : '<video src="' + esc(r.video) + '" poster="' + esc(r.poster) + '" loop playsinline preload="none" aria-label="Showreel"></video>' +
               '<button class="reel-sound" type="button" aria-pressed="true"><span class="ico">' + ICONS.soundOn + '</span><span class="txt">Sound on</span></button>' +
               '<div class="reel-progress" aria-hidden="true"><span></span></div>') +
       (r.label ? '<div class="reel-label"><span class="dot" aria-hidden="true"></span>' + esc(r.label) + '</div>' : '') +
@@ -301,7 +304,12 @@
     }
     ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { document.addEventListener(t, unlock, true); });
     document.addEventListener('kv-enter', function () { wantsSound = true; });
-    if (!('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) { v.preload = 'auto'; return; }
+    // start downloading the reel only when the visitor scrolls near it (saves ~16 MB for people who never get there)
+    var near = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { v.preload = 'auto'; v.load(); near.disconnect(); }
+    }, { rootMargin: '600px 0px' });
+    whenLoaded(function () { near.observe(v); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.intersectionRatio >= 0.6) {
